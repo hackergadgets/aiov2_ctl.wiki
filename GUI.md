@@ -1,0 +1,143 @@
+The **aiov2_ctl GUI** is a lightweight system tray interface designed for *quick, low-friction control* of the AIO v2 board.
+
+---
+
+## Launch
+
+```bash
+aiov2_ctl --gui
+```
+
+The GUI runs as a background tray application and does not open a traditional window on launch.
+
+If nothing appears immediately, check your system tray area.
+
+---
+
+## Tray Behaviour
+
+### Right-click (Context Menu)
+
+Right-clicking the tray icon opens the control menu.
+
+From here you can:
+
+- Toggle GPIO-controlled peripherals:
+  - GPS
+  - LoRa
+  - SDR
+  - USB
+- See the current system power draw (battery-sourced)
+- Quit the GUI cleanly
+
+Each toggle maps directly to a GPIO pin.  
+There is no intermediate state or software abstraction — toggling is immediate.
+
+---
+
+### Left-click (Status Window)
+
+Left-clicking the tray icon opens a small floating status window near the cursor.
+
+This window shows:
+
+- Current power mode (battery / AC / mixed)
+- Live power draw (W)
+- Battery percentage
+- GPIO states with checkboxes
+
+The status window is:
+
+- Read-only by default (aside from toggles)
+- Auto-refreshed every second
+- Non-modal and non-blocking
+
+It is designed to be glanced at, not managed.
+
+---
+
+## Live Refresh Model
+
+The GUI updates once per second using the same telemetry path as the CLI:
+
+- Battery voltage
+- Battery current
+- Derived power (V × I)
+- GPIO state via `pinctrl`
+
+This ensures:
+
+- CLI and GUI always agree
+- No duplicated logic
+- No hidden smoothing or averaging
+
+If telemetry is unavailable, the GUI will show `n/a` rather than guessing.
+
+---
+
+## Autostart
+
+You can enable automatic startup on login:
+
+```bash
+aiov2_ctl --autostart
+```
+
+This installs an XDG autostart entry at:
+
+```text
+~/.config/autostart/aiov2_ctl.desktop
+```
+
+Notes:
+
+- Autostart runs **as the logged-in user**, not root
+- A short delay is applied to avoid racing the desktop environment
+- The GUI will refuse to start if already running
+
+To disable autostart:
+
+```bash
+aiov2_ctl --no-autostart
+```
+
+---
+
+## Single-instance Protection
+
+The GUI enforces a single running instance using shared memory.
+
+If you attempt to start it twice:
+
+- The second instance exits immediately
+- No duplicate tray icons appear
+- No state corruption occurs
+
+This is intentional and by design.
+
+---
+
+## Icons and Fallbacks
+
+The tray icon is loaded in this order:
+
+1. Installed PCB icon from `/usr/local/share/aiov2_ctl/img/`
+2. Desktop theme system-monitor icon
+3. Qt fallback system icon
+
+This ensures the GUI remains usable even if assets are missing.
+
+---
+
+## Design Philosophy
+
+The GUI is intentionally minimal.
+
+It exists to answer three questions quickly:
+
+1. What’s powered right now?
+2. How much power is the system actually using?
+3. Can I safely toggle this hardware on or off?
+
+Anything more complex belongs in the CLI.
+

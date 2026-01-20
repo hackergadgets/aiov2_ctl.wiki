@@ -1,0 +1,79 @@
+aiov2_ctl relies on **actual hardware measurements** from your uConsole with the HackerGadgets AIO v2 (All-In-One) expansion board.  
+This expansion board integrates radio peripherals, GPS, a real-time clock, USB hub, and more, all of which can be individually powered on or off using GPIOs controlled by aiov2_ctl — making accurate power measurement useful and necessary. :contentReference[oaicite:1]{index=1}
+
+---
+
+## Battery-First Telemetry
+
+The AIO board and uConsole platform operate from the system battery when not connected to USB power. Because other rails and power sources can be influenced by USB hub logic, regulator quirks, or peripheral draw, **battery current is always treated as the source of truth** for power measurements in aiov2_ctl.
+
+### Why the Battery Rail Matters
+
+- The AIO v2 board isn’t just a breakout — it uses the same battery rail that powers the uConsole and peripherals like SDR and LoRa. :contentReference[oaicite:2]{index=2}
+- USB or DC input may be connected or disconnected at runtime; relying on them for net power can be misleading.
+- The battery’s current measurement reflects *actual system load*, including all enabled features.
+
+---
+
+## Understanding Measurements
+
+When aiov2_ctl reports power, you’ll see:
+
+### Voltage (V)
+The instantaneous battery voltage.
+
+### Current (A)
+Signed current from the battery:
+- **Positive** → charging
+- **Negative** → discharging
+
+### Power (W)
+Battery power = voltage × current.
+
+---
+
+## Noise & Accuracy
+
+Power readings below **~0.05 W** are considered noise.  
+This is due to small fluctuations in current measurements that may be caused by ADC noise, switching regulators, or sensor quantization. Such small deltas don’t reliably indicate real peripheral power changes.
+
+> In practice, turning a hardware feature on or off often results in changes well above this noise floor.
+
+---
+
+## GPIO-Controlled Power Domains
+
+The AIO v2 board adds fine-grained control over multiple devices:
+
+- **GPS** – controlled via a GPIO  
+- **LoRa** – controlled via a GPIO  
+- **SDR (RTL-SDR)** – controlled via a GPIO  
+- **USB Hub / internal USB power** – controlled via a GPIO :contentReference[oaicite:3]{index=3}
+
+These controls allow aiov2_ctl to:
+- toggle individual devices
+- measure their power cost by comparing battery load before and after toggling
+- ensure peripherals aren’t drawing power when they aren’t in use
+
+---
+
+## Typical Use Cases
+
+Measuring feature power is helpful to:
+- determine idle vs active power draw for SDR, LoRa, GPS, USB peripherals
+- optimize battery life for field deployments
+- verify that hardware power gating actually cuts load
+
+---
+
+## Summary
+
+| Metric        | Meaning |
+|---------------|---------|
+| **Battery current** | Primary source for power calculations |
+| **<0.05 W deltas** | Treated as noise |
+| **GPIO power control** | On/off control for major peripherals |
+| **USB & regulator rails** | Ignored for net system power |
+
+This approach gives you **trustworthy, hardware-rooted insights** into how your AIO board and uConsole are consuming energy — far more accurate than guessing from USB or regulator readings alone.
+
