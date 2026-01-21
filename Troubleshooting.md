@@ -4,7 +4,7 @@ The aim here is clarity and practicality — this is not guesswork, and it is no
 
 ## Hardware Installation Warning
 
-After installing the **RJ45 Ethernet and USB 3.0 expansion board**, if the uConsole fails to boot or power on, **check the ribbon cable orientation immediately**.
+After installing the the **AIO v2** or the **RJ45 Ethernet and USB 3.0 expansion board**, if the uConsole fails to boot or power on, **check the ribbon cable orientation immediately**.
 
 Make sure the AIOv2 ribbon cable is installed as per this image.
 <img style="width: 300px; height: auto;" alt="image" src="https://github.com/user-attachments/assets/d1924f03-a0d1-4a72-8cbb-6a60e4bd2ac3" />
