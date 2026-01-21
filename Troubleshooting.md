@@ -2,6 +2,23 @@ This page documents common issues, expected behaviour, and known hardware limita
 
 The aim here is clarity and practicality — this is not guesswork, and it is not distro-specific folklore. Where limitations exist, they are documented plainly.
 
+## Hardware Installation Warning
+
+After installing the **RJ45 Ethernet and USB 3.0 expansion board**, if the uConsole fails to boot or power on, **check the ribbon cable orientation immediately**.
+
+Make sure the AIOv2 ribbon cable is installed as per this image.
+<img style="width: 300px; height: auto;" alt="image" src="https://github.com/user-attachments/assets/d1924f03-a0d1-4a72-8cbb-6a60e4bd2ac3" />
+
+⚠ **Never connect the charger if the ribbon cable is installed the wrong way round.**  
+Doing so can permanently damage the uConsole mainboard.
+
+If the system does not power up after installing the expansion board:
+
+1. Disconnect all power immediately
+2. Remove the expansion board
+3. Re-check the ribbon cable orientation
+4. Only reconnect power once the cable is confirmed correct
+
 ---
 
 ## Audio & SDR Behaviour
