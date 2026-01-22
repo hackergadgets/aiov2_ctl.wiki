@@ -51,18 +51,35 @@ aiov2_ctl --status
 
 ## Updating
 
-To pull the latest version and reinstall:
+If you have a recent version, update from anywhere:
 
 ```bash
 aiov2_ctl --update
 ```
+You can check for updates without installing:
 
-This:
-- Runs a fast‑forward `git pull`
-- Re-runs the installer with sudo
-- Preserves your existing setup
+```bash
+aiov2_ctl --check-update
+```
 
-Do **not** run `--update` with sudo directly.
+You can also check for updates and install them directly from the GUI tray menu.
+
+---
+
+If you have an earlier version, you may need to run from inside the repo:
+
+```bash
+cd ~/aiov2_ctl
+aiov2_ctl --update
+```
+
+If you have a version without `--update` (early adopters), manually pull and reinstall:
+
+```bash
+cd ~/aiov2_ctl
+git pull
+sudo ./aiov2_ctl.py --install
+```
 
 ---
 
@@ -100,4 +117,48 @@ Most users will want to:
   sudo aiov2_ctl --add-apps
   ```
 - Reboot once to ensure everything is cleanly initialised
+
+---
+
+## Uninstall
+
+To completely remove aiov2_ctl from your system:
+
+```bash
+# Remove installed binary
+sudo rm -f /usr/local/bin/aiov2_ctl
+
+# Remove assets and metadata
+sudo rm -rf /usr/local/share/aiov2_ctl
+
+# Remove bash completion
+sudo rm -f /etc/bash_completion.d/aiov2_ctl
+
+# Remove desktop entry
+sudo rm -f /usr/share/applications/aiov2_ctl.desktop
+
+# Remove autostart entry (if enabled)
+rm -f ~/.config/autostart/aiov2_ctl.desktop
+
+# Remove old /opt install (if present from earlier versions)
+sudo rm -rf /opt/aiov2_ctl
+
+# Remove old alternate binary name (if present)
+sudo rm -f /usr/local/bin/aiov2ctl
+```
+
+Optionally remove PyQt6 if you're not using it for anything else:
+
+```bash
+sudo apt remove python3-pyqt6
+sudo apt autoremove
+```
+
+Verify removal:
+
+```bash
+which aiov2_ctl || echo "✓ aiov2_ctl removed"
+ls /opt/aiov2_ctl 2>/dev/null || echo "✓ /opt clean"
+ls /usr/local/share/aiov2_ctl 2>/dev/null || echo "✓ assets removed"
+```
 
