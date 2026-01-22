@@ -10,6 +10,14 @@ The goal is a clean, system‑level install that behaves like a native utility, 
 - **sudo access**
 - **uConsole with AIO v2 board** installed
 
+
+Install required system packages:
+
+```bash
+sudo apt update
+sudo apt install -y python3 python3-pip python3-pyqt6 git
+```
+
 Notes:
 - Other Debian-based systems *may* work, but Trixie is the reference platform.
 - Power and GPIO features require the AIO v2 hardware to be present.
@@ -83,7 +91,10 @@ Details:
 
 Most users will want to:
 
-- Enable GUI autostart
+- Enable GUI autostart:
+  ```bash
+  aiov2_ctl --autostart
+  ```
 - Install the optional radio / GNSS apps:
   ```bash
   sudo aiov2_ctl --add-apps
