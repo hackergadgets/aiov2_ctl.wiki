@@ -8,7 +8,7 @@ The goal is a clean, system‑level install that behaves like a native utility, 
 - **Debian Trixie** (recommended and tested)
 - **Python 3.10+**
 - **sudo access**
-- **uConsole with AIO v2 board** installed
+- **uConsole with the [AIO v2 board](https://hackergadgets.com/products/uconsole-upgrade-kit)** installed
 
 
 Install required system packages:
