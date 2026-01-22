@@ -19,7 +19,7 @@ sudo apt install -y python3 python3-pyqt6 git
 ```
 
 Notes:
-- Other Debian-based systems *may* work, but Trixie is the reference platform.
+- Other Debian-based systems *may* work, but [Rex's Trixie Image](https://forum.clockworkpi.com/t/trixie-6-12-y-for-the-uconsole-and-devterm/19457) is the reference platform.
 - Power and GPIO features require the AIO v2 hardware to be present.
 
 ---
