@@ -174,6 +174,8 @@ The guiding principle is that **users should not bear any additional cost**.
 - **Full refund**
 - Shipping costs covered
 
+For more info see: https://forum.clockworkpi.com/t/statement-regarding-aio-v2-internal-usb-c-power-supply-issue-and-compensation-plan/21131
+
 ---
 
 ## RTC & Backup Battery (SR69 / Button Cell)
