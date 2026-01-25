@@ -35,7 +35,7 @@ Disable autostart (default):
 
 `aiov2_ctl --mesh-on-boot off` or `aiov2_ctl --mesh-off-boot`
 
-After --add-apps or --update, the tool will show the current boot status and how to override it.
+After `--add-apps` or `--update`, the tool will show the current boot status and how to override it.
 
 ---
 
