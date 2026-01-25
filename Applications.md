@@ -18,6 +18,27 @@ Ensure the LoRa module is powered on:
 aiov2_ctl LORA on
 ```
 
+---
+
+### Meshtasticd boot control
+`meshtasticd` is the backend service. By default, autostart is disabled so LoRa power controls when the service runs.
+
+Check status:
+
+`aiov2_ctl --mesh-on-boot status`
+
+Force autostart on boot:
+
+`aiov2_ctl --mesh-on-boot`
+
+Disable autostart (default):
+
+`aiov2_ctl --mesh-on-boot off` or `aiov2_ctl --mesh-off-boot`
+
+After --add-apps or --update, the tool will show the current boot status and how to override it.
+
+---
+
 ### Regional configuration
 Meshtastic **must** be configured for your regulatory region.
 
