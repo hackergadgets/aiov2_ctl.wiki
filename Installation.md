@@ -39,6 +39,23 @@ This will:
 - Install icons and assets to `/usr/local/share/aiov2_ctl`
 - Install Bash tab completion
 
+### Rail Boot Service (installed automatically)
+
+`--install` also installs and enables a systemd oneshot unit:
+
+- `aiov2-rails-boot.service`
+- Unit path: `/etc/systemd/system/aiov2-rails-boot.service`
+- Purpose: apply configured GPIO rail boot states at startup via:
+  - `aiov2_ctl --apply-boot-rails`
+
+Verify after install:
+
+```bash
+systemctl is-enabled aiov2-rails-boot.service
+systemctl status aiov2-rails-boot.service --no-pager
+aiov2_ctl --boot-rails-status
+```
+
 Once complete, open a **new shell** so tab completion is available.
 
 Quick sanity check:
@@ -145,6 +162,11 @@ sudo rm -rf /opt/aiov2_ctl
 
 # Remove old alternate binary name (if present)
 sudo rm -f /usr/local/bin/aiov2ctl
+
+# Remove rail boot service
+sudo systemctl disable aiov2-rails-boot.service 2>/dev/null || true
+sudo rm -f /etc/systemd/system/aiov2-rails-boot.service
+sudo systemctl daemon-reload
 ```
 
 Optionally remove PyQt6 if you're not using it for anything else:

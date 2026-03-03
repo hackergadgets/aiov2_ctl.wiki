@@ -86,6 +86,40 @@ Always power on the required module before launching related software.
 
 ---
 
+## Rail Boot State Commands
+
+Set per-feature rail state to apply at system boot:
+
+```bash
+aiov2_ctl --boot-rail <FEATURE> on
+aiov2_ctl --boot-rail <FEATURE> off
+aiov2_ctl --boot-rail <FEATURE> status
+aiov2_ctl --boot-rails-status
+```
+
+Supported features:
+
+- `GPS`
+- `LORA`
+- `SDR`
+- `USB`
+
+Examples:
+
+```bash
+aiov2_ctl --boot-rail SDR on
+aiov2_ctl --boot-rail LORA off
+aiov2_ctl --boot-rail SDR status
+aiov2_ctl --boot-rails-status
+```
+
+Notes:
+
+- `on/off` updates effective boot configuration used by the boot service.
+- Settings are applied at startup by `aiov2-rails-boot.service`.
+
+---
+
 ## Measure Power Delta
 
 ```bash

@@ -33,6 +33,17 @@ From here you can:
 Each toggle maps directly to a GPIO pin.  
 There is no intermediate state or software abstraction — toggling is immediate.
 
+### Rails on boot submenu
+
+The right-click menu includes a **Rails on boot** submenu for per-feature boot preferences.
+
+Important distinction:
+
+- Main feature toggles = **live rail state now**
+- **Rails on boot** toggles = **persisted boot preference**
+
+So a feature may be OFF in the main live toggle while still set ON in boot preference (or vice versa), depending on current runtime state.
+
 ---
 
 ### Left-click (Status Window)
@@ -72,6 +83,13 @@ This ensures:
 - No hidden smoothing or averaging
 
 If telemetry is unavailable, the GUI will show `n/a` rather than guessing.
+
+When debugging status/source mismatches, compare:
+
+```bash
+pinctrl get <pin>
+AIOV2_CTL_DEBUG=1 aiov2_ctl --status
+```
 
 ---
 

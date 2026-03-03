@@ -81,6 +81,49 @@ This is intentional and based on real-world measurement stability.
 
 ---
 
+## Boot preference set but live rail OFF
+
+If a feature is configured ON at boot but appears OFF live, check the boot apply path end-to-end.
+
+### 1) Check configured boot preferences
+
+```bash
+aiov2_ctl --boot-rails-status
+```
+
+### 2) Check boot service state
+
+```bash
+systemctl status aiov2-rails-boot.service --no-pager
+systemctl is-enabled aiov2-rails-boot.service
+```
+
+### 3) Check boot service logs for current boot
+
+```bash
+journalctl -u aiov2-rails-boot.service -b --no-pager
+```
+
+### 4) Check raw pin state and interpreted status
+
+```bash
+pinctrl get <pin>
+AIOV2_CTL_DEBUG=1 aiov2_ctl --status
+```
+
+Interpretation:
+
+- `hi/lo` should report source `(pinctrl)`
+- `--` should report source `(boot_default)`
+
+If needed, apply configured boot states immediately (without reboot):
+
+```bash
+sudo aiov2_ctl --apply-boot-rails
+```
+
+---
+
 ## Wi-Fi + Bluetooth Stability Issues
 
 ### Summary

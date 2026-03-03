@@ -56,7 +56,31 @@ These controls allow aiov2_ctl to:
 - ensure peripherals aren’t drawing power when they aren’t in use
 
 ---
+## GPIO State Interpretation
 
+GPIO on/off state is interpreted in this order:
+
+1. `hi` => ON (`pinctrl` source)
+2. `lo` => OFF (`pinctrl` source)
+3. `--` (not driven) => per-pin boot fallback (`boot_default` source)
+
+This keeps runtime state truth-first and only uses boot fallback when the pin is not actively driven.
+
+### Debug source labels
+
+To show source labels in status output:
+
+```bash
+AIOV2_CTL_DEBUG=1 aiov2_ctl --status
+```
+
+Source labels:
+
+- `(pinctrl)` from explicit `hi/lo`
+- `(boot_default)` from `--` fallback
+- `(unknown)` unparseable/failed read path
+
+---
 ## Typical Use Cases
 
 Measuring feature power is helpful to:
