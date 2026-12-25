@@ -149,9 +149,9 @@ dtparam=pciex1_gen=2
 - **Power draw**:  
   PCIe PHY power scales aggressively with link speed.  
   For many NVMe drives:
-  - Gen4 can draw ~8–10 W under load
-  - Gen3 ~6–7 W
-  - **Gen2 ~4–5 W**
+  - Gen4 can draw ~8 to 10 W under load
+  - Gen3 ~6 to 7 W
+  - **Gen2 ~4 to 5 W**
 
 On uConsole-class hardware, forcing Gen2 dramatically reduces:
 - thermal load
@@ -160,7 +160,26 @@ On uConsole-class hardware, forcing Gen2 dramatically reduces:
 
 Latency and random I/O performance remain vastly better than SD or USB storage, even with bandwidth capped.
 
-...
+---
+
+## What the installer needs
+
+- **Debian 12 (bookworm) or Debian 13 (trixie)**, or a system built on one of them, such as Raspberry Pi OS or Kali. The installer has been run from nothing on a clean Debian 13 system.
+- `python3` (3.11 or later), `sudo` and `curl`. The installer offers to install `git` if it is missing, and installs everything else it needs with `apt`.
+- A desktop, for the tray, the installer window and the Ops app. The command line and the Ops console work without one.
+- `meshtasticd` does not come from plain Debian. `sudo aiov2_ctl --add-apps` sets up the Meshtastic package source for Debian 12 or 13, whichever you run.
+- `readsb` is in Debian 13, but that build cannot read the dongle itself. The installer adds a small service that reads it. Debian 12 has neither `readsb` nor `wlrctl`, which the Windows tab uses on a Wayland desktop.
+- On Debian 12 the Ops app picks up the desktop's light or dark setting when it starts, so a later change shows at the next start.
+
+## Kali and other Debian-derived distributions
+
+The bootstrap accepts systems identifying as Debian or Raspbian through ID or ID_LIKE in /etc/os-release. Use apt for the initial Python, sudo and curl prerequisites. Kali rolling and last snapshot map to the Debian 13 Meshtastic repository, as do Trixie and newer Debian suites. Bookworm maps to Debian 12. The controller skips the HackerGadgets-only board package, Meshtastic MUI, SDR++ Brown, PyGPSClient and tar1090 when the HackerGadgets package source is unavailable. Those vendor builds may conflict with a different distro's kernel or firmware.
+
+The controller prefers `pinctrl` and falls back to `gpioset` and `gpioget` from `gpiod` on systems without it. It handles the different version 1 and 2 command syntax. Version 1 cannot safely read an output without reconfiguring it, so rail readback may be unavailable. Verify board support, GPIO permissions and actual rail states on your chosen distribution.
+
+`aiov2_ctl --doctor` checks the kernel, the EEPROM date and the rest: see [Health Check](Health-Check).
+
+---
 
 ## Example `/boot/firmware/config.txt` (Known-Good Baseline)
 

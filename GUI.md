@@ -22,16 +22,24 @@ Right-clicking the tray icon opens the control menu.
 
 From here you can:
 
+- Open the Ops app or the Ops console, when they are installed
+- Choose a [kit mode](Ops-App#kit-modes) (**Kit modes**), when the Ops app is installed
 - Toggle GPIO-controlled peripherals:
   - GPS
   - LoRa
   - SDR
   - USB
+- Set which rails come on at boot (**Rails on boot**)
+- Choose the boot device, SD or NVMe first (**Boot device**)
+- Switch Wi-Fi, Bluetooth and LoRa off together, and back (**Radio silence**)
+- See, start, stop or restart `meshtasticd` and `readsb` (**App Services**)
 - See the current system power draw (battery-sourced)
+- See which companion devices are plugged in
+- Open the installer window (**Add or remove features…**)
+- See whether an update is waiting, and install it, or finish one that was cut off
 - Quit the GUI cleanly
 
-Each toggle maps directly to a GPIO pin.  
-There is no intermediate state or software abstraction — toggling is immediate.
+Each toggle maps directly to a GPIO pin. The LoRa toggle also starts and stops the mesh service, and the USB toggle goes through the [brown-out guard](Troubleshooting#the-brown-out-guard).
 
 ### Rails on boot submenu
 
@@ -74,7 +82,7 @@ The GUI updates once per second using the same telemetry path as the CLI:
 - Battery voltage
 - Battery current
 - Derived power (V × I)
-- GPIO state via `pinctrl`
+- GPIO state via `pinctrl` or the supported gpiod fallback
 
 This ensures:
 
@@ -123,7 +131,7 @@ aiov2_ctl --no-autostart
 
 ## Single-instance Protection
 
-The GUI enforces a single running instance using shared memory.
+The GUI enforces a single running instance with a lock file in `~/.cache/aiov2_ctl`. A lock left behind by a crash is noticed and does not stop the next start.
 
 If you attempt to start it twice:
 
@@ -159,3 +167,31 @@ It exists to answer three questions quickly:
 
 Anything more complex belongs in the CLI.
 
+---
+
+## Add or remove features
+
+The tray's menu has "Add or remove features", which opens the installer window. It is also in the start menu as "AIO v2 Installer", and from a terminal:
+
+```bash
+aiov2_ctl --installer
+```
+
+Run it as yourself; it asks for root when it installs.
+
+[![The installer window](img/install/gui-01-choose.webp)](img/install/gui-01-choose.webp)
+
+Unticking a feature that is installed removes it. The plan says so before anything happens.
+
+[![The plan when a feature is being removed](img/install/gui-04-plan-to-remove.webp)](img/install/gui-04-plan-to-remove.webp)
+
+See [Installation](Installation) and [Uninstall](Uninstall).
+
+## The Ops app
+
+The tray is the small tool. In the full-screen [Ops App](Ops-App), I use shared themed dialogs, a guided introduction and section tours, and optional raised controls. Display options are under Settings > General > Display, with individual section tours available from the header question mark. The full app also has a themed port-edge glow, I/O-style settings switches and a borderless status bar.
+
+## If the tray does not appear
+
+- `PyQt6 could not be imported` although `python3-pyqt6` is installed usually means a virtualenv Python is first on your `PATH` (the PyGPSClient installer can do this). Check `which python3`. The tool retries with `/usr/bin/python3` by itself.
+- On GNOME (including Ubuntu 24.04) the tray needs the AppIndicator extension: `sudo apt install gnome-shell-extension-appindicator`. Enable it in GNOME Extensions and sign out and back in if needed. If GNOME has no tray, the fallback window shows this guidance even when launched from the applications menu.
