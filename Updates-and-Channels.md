@@ -10,7 +10,7 @@ aiov2_ctl --update
 
 Run it as yourself, not with `sudo`. It lists what is waiting, installs it, and keeps the features you have. A tray or ops app that is already open keeps running the old version until you restart it.
 
-Coming from the original HackerGadgets version? One press of Update in its tray is enough. Then open **AIO v2 Controller**, and the installer opens with only what you had ticked. Everything new is optional. See [Coming from the original](Installation#coming-from-the-original-aiov2_ctl). From my fork, see [Moving over from the fork](#moving-over-from-the-fork).
+Coming from the original HackerGadgets version? One press of Update in its tray is enough. Then open **AIO v2 Controller**, and the installer opens with only what you had ticked. Everything new is optional. See [Coming from the original](Installation#coming-from-the-original-aiov2_ctl). From the AceMedia fork, see [Moving over from the fork](#moving-over-from-the-fork).
 
 In the ops app, Settings > Features has an Update button, and the app shows a notice with "Update now" and "Dismiss" when an update is waiting.
 
@@ -100,7 +100,7 @@ Work goes from `dev` to `beta`, and from `beta` to `main`. The app and `aiov2_ct
 
 ## Moving over from the fork
 
-If you installed from my fork, `AceMedia/aiov2_ctl`, your checkout follows that repository. Its history is different from the main repository's, so `aiov2_ctl --update` cannot take you across. Make a new checkout beside the old one instead:
+If you installed from the AceMedia fork, `AceMedia/aiov2_ctl`, your checkout follows that repository. Its history is different from the main repository's, so `aiov2_ctl --update` cannot take you across. Make a new checkout beside the old one instead:
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/hackergadgets/aiov2_ctl/main/install.sh
@@ -110,8 +110,9 @@ AIOV2_DIR=~/aiov2_ctl-main sh install.sh
 `AIOV2_DIR` matters. The usual folder, `~/aiov2_ctl-ace`, already holds the fork, and the script leaves a folder alone when it is a checkout of something else.
 
 - It keeps the features you have, and your settings and saved data are not in the checkout.
-- If you also have an original HackerGadgets checkout in `~/aiov2_ctl`, the script uses that one in place of a new folder.
+- If you also have an original HackerGadgets checkout in `~/aiov2_ctl`, the script updates and uses that one in place of a new folder. If you have edited its files, it is left alone and you get the new folder.
 - You start on stable. For beta, run `aiov2_ctl --channel beta` afterwards.
+- The start menu, the entry that opens the Ops app at login and the screensavers all move to the new copy.
 - Close and reopen the tray and the Ops app, then check with `aiov2_ctl --version` and `aiov2_ctl --channel`.
 - Keep the old folder until you are happy. If you changed files in it, copy them out before you delete it.
 
